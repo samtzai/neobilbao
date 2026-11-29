@@ -16,14 +16,14 @@ Haz clic en las previsualizaciones para abrir los documentos y el vídeo interac
 | 📖 Manual de Campaña (PDF) | 🎬 Prólogo Cinemático (Vídeo) | 📋 Ficha de Personaje (PDF) |
 | :---: | :---: | :---: |
 | [![Manual de Campaña - NeoBilbao](images/cover_preview.png)](main.pdf) | [![Prólogo Audiovisual: El Despertar](images/trailer_preview.gif)](images/trailer.mp4) | [![Ficha de Personaje ZINA](images/ficha_preview.png)](ficha_personaje.pdf) |
-| [📖 **Abrir Manual Completo (62 págs, A5)**](main.pdf) | [🎬 **Reproducir Vídeo con Audio (.mp4)**](images/trailer.mp4) | [📋 **Abrir Ficha de Personaje (A4)**](ficha_personaje.pdf) |
+| [📖 **Abrir Manual Completo (74 págs, A5)**](main.pdf) | [🎬 **Reproducir Vídeo con Audio (.mp4)**](images/trailer.mp4) | [📋 **Abrir Ficha de Personaje (A4)**](ficha_personaje.pdf) |
 
 ---
 
 ## 🌆 La Ambientación: NeoBilbao (Ur-Bare, 2102)
 
 <p align="center">
-  <img src="images/Industrial_canyon_with_glowing_r%E2%80%A6_20261012220902.jpg" alt="Ría de Acero en NeoBilbao" width="85%"/>
+  <img src="images/portada_2102.jpg" alt="Ría de Acero en NeoBilbao" width="85%"/>
   <br>
   <em>La Ría de Acero y los Zócalos Industriales en el exoplaneta Ur-Bare</em>
 </p>
@@ -38,9 +38,9 @@ Lo que comenzó como una colonia comunitaria basada en la solidaridad del **Auzo
 * **El Velo:** El implante neuronal obligatorio en la nuca de cada obrero. Es el cordón umbilical que les une a sus familias en la Cúpula: a través de él reciben transmisiones holográficas, mensajes y las sonrisas de sus hijos en sus breves descansos, siendo la única esperanza que los mantiene cuerdos en el infierno industrial.
 
 <p align="center">
-  <img src="images/Factory_workers_marching_into_shift_20261012220847.jpg" alt="Marcha de los obreros" width="48%"/>
+  <img src="images/obreros_turno.jpg" alt="Marcha de los obreros" width="48%"/>
   &nbsp;
-  <img src="images/Elites_relaxing_under_Golden_Dome_20261012220857.jpg" alt="La Cúpula Dorada" width="48%"/>
+  <img src="images/cupula_jardines.jpg" alt="La Cúpula Dorada" width="48%"/>
   <br>
   <em>Izquierda: Los Langileak marchando hacia la fundición. Derecha: La élite bajo la Cúpula Dorada.</em>
 </p>

@@ -34,6 +34,7 @@
 \RequirePackage[a5paper,twoside,inner=19mm,outer=14mm,top=21mm,bottom=22mm,
                 headheight=22pt,headsep=7mm,footskip=11mm]{geometry}
 \RequirePackage{graphicx}
+\RequirePackage{wrapfig}
 \RequirePackage[table]{xcolor}
 \RequirePackage{array}
 \RequirePackage{tabularx}
@@ -387,6 +388,12 @@
   borderline south={1.4pt}{0pt}{CupulaGold},
   title={\MakeUppercase{#1}}, after title={\NBtag{\textcolor{CupulaGold}{ARQUETIPO}}}}
 
+% Retrato de personaje dentro de una ficha (FichaArquetipo): recuadro a la derecha con marco dorado
+\newcommand{\NBretrato}[2][9]{%
+  \begin{wrapfigure}[#1]{r}{27mm}\vspace{-2.5mm}%
+  \tikz\node[inner sep=0pt,draw=CupulaGold,line width=0.9pt]{\includegraphics[width=26mm]{#2}};%
+  \end{wrapfigure}}
+
 % Bloque de amenaza / enemigo
 \newtcolorbox{FichaEnemigo}[1]{neo, before={\par\needspace{0.2\textheight}},
   colback=BoxGray, colbacktitle=CarbonDark, borderline west={3pt}{0pt}{OrekakRust},
@@ -482,10 +489,11 @@
       \fill[NBAccent,opacity=0.06] (current page.south west) rectangle (current page.north east);
           \end{scope}
     % bloques sólidos y degradados para legibilidad
-    \fill[NightBlue] (current page.north west) rectangle ($(current page.north east)+(0,-34mm)$);
-    \fill[NightBlue,path fading=south] ($(current page.north west)+(0,-34mm)$) rectangle ($(current page.north east)+(0,-92mm)$);
-    \fill[NightBlue,path fading=north] ($(current page.south west)+(0,34mm)$) rectangle ($(current page.south east)+(0,70mm)$);
-    \fill[NightBlue] (current page.south west) rectangle ($(current page.south east)+(0,34mm)$);
+    % velos degradados (dejan ver la Cúpula y la escena bajo el título)
+    \fill[NightBlue,opacity=0.40] (current page.north west) rectangle ($(current page.north east)+(0,-20mm)$);
+    \fill[NightBlue,opacity=0.40,path fading=south] ($(current page.north west)+(0,-20mm)$) rectangle ($(current page.north east)+(0,-82mm)$);
+    \fill[NightBlue,opacity=0.85,path fading=north] ($(current page.south west)+(0,24mm)$) rectangle ($(current page.south east)+(0,58mm)$);
+    \fill[NightBlue,opacity=0.85] (current page.south west) rectangle ($(current page.south east)+(0,24mm)$);
     % líneas de barrido CRT sobre toda la página
     \begin{scope}
       \clip (current page.south west) rectangle (current page.north east);
