@@ -1,0 +1,520 @@
+% =============================================================================
+%  neobilbao-theme.sty  --  Tema editorial compartido de NeoBilbao (XeLaTeX)
+%  Mismo fichero en neobilbao-ruleset, neobilbao-2084 y neobilbao.
+%
+%  Cada libro carga este tema desde su propio .sty y fija sus textos ANTES de
+%  cargarlo con \def (todos son opcionales, ver "Configuración por libro").
+%
+%  Tipografías (todas SIL OFL 1.1, incluidas en theme/fonts/):
+%    - Source Serif 4 (SmText)   texto corrido
+%    - Chakra Petch              titulares / etiquetas (display)
+%    - Barlow Semi Condensed     tablas, cajas, cabeceras (sans)
+%    - Share Tech Mono           terminal / metadatos CRT
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{neobilbao-theme}[2026/11/29 Tema editorial NeoBilbao (XeLaTeX)]
+
+\RequirePackage{iftex}
+\RequireXeTeX
+
+% --- Configuración por libro (valores por defecto) ---------------------------
+\providecommand{\NBaccentname}{BurdinUrdin}                 % color de acento
+\providecommand{\NBhdrleft}{NEOBILBAO}                      % cabecera, página par
+\providecommand{\NBfootleft}{SISTEMA ZINA}                  % pie, texto
+\providecommand{\NBchapkicker}{NEOBILBAO}                   % rótulo sobre el título de capítulo
+\providecommand{\NBpdftitle}{NeoBilbao}
+\providecommand{\NBpdfauthor}{Samtzai}
+\providecommand{\NBfontpath}{theme/fonts/}                  % ruta (relativa al directorio de compilación)
+
+% --- Base --------------------------------------------------------------------
+\RequirePackage{amsmath}
+\RequirePackage{fontspec}
+\RequirePackage[spanish,es-tabla]{babel}
+\RequirePackage{microtype}
+\RequirePackage[a5paper,twoside,inner=19mm,outer=14mm,top=21mm,bottom=22mm,
+                headheight=22pt,headsep=7mm,footskip=11mm]{geometry}
+\RequirePackage{graphicx}
+\RequirePackage[table]{xcolor}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{booktabs}
+\RequirePackage{multirow}
+\RequirePackage{multicol}
+\RequirePackage{enumitem}
+\RequirePackage{etoolbox}
+\RequirePackage{needspace}
+\RequirePackage{titlesec}
+\RequirePackage[titles]{tocloft}
+\RequirePackage{fancyhdr}
+\RequirePackage{caption}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,patterns,shadings,fadings}
+\InputIfFileExists{theme/theme-art.sty}{}{}   % mapa capítulo->imagen (gen-chapter-art.py)
+\providecommand{\NBartdefault}{}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% --- Tipografías ---------------------------------------------------------------
+\setmainfont{SourceSerif4SmText-Regular.otf}[
+  Path=\NBfontpath,
+  BoldFont=SourceSerif4SmText-Semibold.otf,
+  ItalicFont=SourceSerif4SmText-It.otf,
+  BoldItalicFont=SourceSerif4SmText-SemiboldIt.otf,
+  Ligatures=TeX]
+\setsansfont{BarlowSemiCondensed-Regular.ttf}[
+  Path=\NBfontpath,
+  BoldFont=BarlowSemiCondensed-SemiBold.ttf,
+  ItalicFont=BarlowSemiCondensed-Italic.ttf,
+  BoldItalicFont=BarlowSemiCondensed-SemiBoldItalic.ttf,
+  Ligatures=TeX]
+\setmonofont{ShareTechMono-Regular.ttf}[Path=\NBfontpath,Scale=MatchLowercase,AutoFakeBold=1.5]
+\newfontfamily\industrialfont{ChakraPetch-Medium.ttf}[
+  Path=\NBfontpath,
+  BoldFont=ChakraPetch-Bold.ttf,
+  ItalicFont=ChakraPetch-MediumItalic.ttf,
+  BoldItalicFont=ChakraPetch-BoldItalic.ttf,
+  Ligatures=TeX]
+\newfontfamily\displayfont{ChakraPetch-Bold.ttf}[
+  Path=\NBfontpath,
+  BoldFont=ChakraPetch-Bold.ttf,
+  ItalicFont=ChakraPetch-BoldItalic.ttf,
+  Ligatures=TeX]
+\newfontfamily\terminalfont{ShareTechMono-Regular.ttf}[Path=\NBfontpath,Scale=MatchLowercase,AutoFakeBold=1.5]
+\newfontfamily\labelfont{BarlowSemiCondensed-SemiBold.ttf}[
+  Path=\NBfontpath,
+  BoldFont=BarlowSemiCondensed-Bold.ttf,
+  Ligatures=TeX]
+
+% --- Paleta NeoBilbao (mismos nombres que antes) --------------------------------
+\definecolor{BurdinUrdin}{HTML}{0088B4}      % Azul clásico de Ur-Bare
+\definecolor{UrdinLoteria}{HTML}{0A84FF}     % Azul eléctrico de La Margen
+\definecolor{OrekakRust}{HTML}{B84A1E}       % Óxido industrial de la Ría
+\definecolor{CupulaGold}{HTML}{C49E35}       % Oro distante de la Cúpula Dorada
+\definecolor{CarbonDark}{HTML}{1A1F26}       % Asfalto húmedo y carbón
+\definecolor{AcidSirimiri}{HTML}{4A7C2A}     % Lluvia ácida verdosa
+\definecolor{CrtGreen}{HTML}{10B981}         % Fósforo verde terminal
+\definecolor{NeonAmber}{HTML}{D97706}        % Ámbar de pantallas CRT
+\definecolor{InkSoft}{HTML}{4B5358}          % Tinta suave
+\colorlet{GoldDark}{CupulaGold!70!black}
+\colorlet{SteelLight}{CarbonDark!12!white}
+\definecolor{BoxRust}{HTML}{F8E9E2}
+\definecolor{BoxGold}{HTML}{F8F1DC}
+\definecolor{BoxGreen}{HTML}{E8F0E2}
+\definecolor{BoxBlue}{HTML}{E5F1FA}
+\definecolor{BoxGray}{HTML}{ECEFF1}
+\definecolor{NightBlue}{HTML}{0E1319}        % fondo de portadas y aperturas
+\definecolor{NeonCyan}{HTML}{00D4F0}         % neón de rótulos y aperturas
+\definecolor{NeonMagenta}{HTML}{FF2D78}      % neón de contraste (solo toques)
+\colorlet{NBAccent}{\NBaccentname}
+\colorlet{NBAccentPale}{NBAccent!10!white}
+
+\RequirePackage[hidelinks,unicode,pdfauthor={\NBpdfauthor},pdftitle={\NBpdftitle}]{hyperref}
+
+% --- Idioma y formatos ---------------------------------------------------------
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\chaptername}{Capítulo}
+\renewcommand{\partname}{Parte}
+\renewcommand{\figurename}{Figura}
+
+\emergencystretch=2em
+\linespread{1.06}
+\color{CarbonDark}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.2em minus 0.1em}
+\setcounter{tocdepth}{1}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+% Números en el texto de reglas (+2, 7--9, 10+) con la tipografía del cuerpo
+\RequirePackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\setmathfont[range={\mathup/{num}, "002B, "2212, "003D, "0028, "0029, "003C, "003E, "2264, "2265},
+  Path=\NBfontpath]{SourceSerif4SmText-Regular.otf}
+
+% \mainmatter de book.cls fuerza página impar (\cleardoublepage) y deja una hoja en blanco
+\makeatletter
+\renewcommand\mainmatter{\clearpage\@mainmattertrue\pagenumbering{arabic}}
+\makeatother
+
+% --- Listas ----------------------------------------------------------------------
+\newcommand{\NBbullet}{\raisebox{0.18ex}{\textcolor{OrekakRust}{\rule{1.15mm}{1.15mm}}}}
+\setlist{leftmargin=1.45em,itemsep=2.2pt,topsep=3pt,parsep=0pt,partopsep=0pt}
+\setlist[itemize,1]{label=\NBbullet}
+\setlist[itemize,2]{label=\raisebox{0.28ex}{\textcolor{NBAccent}{\rule{0.9mm}{0.9mm}}},leftmargin=1.3em}
+\setlist[enumerate,1]{label=\textcolor{NBAccent}{\industrialfont\bfseries\small\arabic*.},leftmargin=1.7em}
+
+% --- Titulares -------------------------------------------------------------------
+\newcommand{\NBsecnum}[1]{\textcolor{NBAccent}{#1}}
+
+% Apertura de capítulo ilustrada: banda a sangre con arte virado, rótulo, título y numeral
+\newcommand{\NBnohyph}{\hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=9999 \raggedright}
+\newcommand{\NBchapnum}{\ifnum\value{chapter}<10 0\fi\thechapter}
+\makeatletter
+\newcommand{\NBchapart}{\ifcsname NBartc@\arabic{chapter}\endcsname\csname NBartc@\arabic{chapter}\endcsname\else\NBartdefault\fi}
+\newcommand{\NBpartart}{\ifcsname NBartp@\arabic{part}\endcsname\csname NBartp@\arabic{part}\endcsname\else\NBartdefault\fi}
+\makeatother
+\newlength{\NBbandh}\setlength{\NBbandh}{62mm}
+\newcommand{\NBartlayer}[3]{% #1 imagen, #2 alto de la banda, #3 desplazamiento vertical de la imagen
+  \edef\NBtmpart{#1}\ifx\NBtmpart\empty\else
+  \begin{scope}
+    \clip (current page.north west) rectangle ($(current page.north east)+(0,-#2)$);
+    \node[anchor=center,inner sep=0pt] at ($(current page.north)+(0,-0.5*#2+#3)$) {\includegraphics[width=1.3\paperwidth]{#1}};
+  \end{scope}
+  \fi}
+\newcommand{\NBchapterband}[3]{% #1 = rótulo, #2 = código del numeral grande, #3 = título
+  \begin{tikzpicture}[remember picture,overlay]
+    \coordinate (NBhere) at (0,0);
+    \fill[NightBlue] (current page.north west) rectangle ($(current page.north east)+(0,-\NBbandh)$);
+    \NBartlayer{\NBchapart}{\NBbandh}{0mm}
+    \begin{scope}
+      \clip (current page.north west) rectangle ($(current page.north east)+(0,-\NBbandh)$);
+      \fill[NBAccent,opacity=0.18] (current page.north west) rectangle ($(current page.north east)+(0,-\NBbandh)$);
+      \fill[NightBlue,opacity=0.18] (current page.north west) rectangle ($(current page.north east)+(0,-\NBbandh)$);
+      \fill[NightBlue,path fading=east] (current page.north west) rectangle ($(current page.north east)+(0.0\paperwidth,-\NBbandh)$);
+      \fill[NightBlue,path fading=north] ($(current page.north west)+(0,-0.55\NBbandh)$) rectangle ($(current page.north east)+(0,-\NBbandh)$);
+      \foreach \i in {0,...,40}{\fill[black,opacity=0.10] ($(current page.north west)+(0,-1.6mm*\i)$) rectangle ++(\paperwidth,-0.35mm);}
+    \end{scope}
+    \fill[NeonCyan] ($(current page.north west)+(0,-\NBbandh)$) rectangle ($(current page.north east)+(0,-\NBbandh-1.1mm)$);
+    \fill[NeonMagenta] ($(current page.north west)+(0,-\NBbandh)$) rectangle ($(current page.north west)+(26mm,-\NBbandh-1.1mm)$);
+    \node[anchor=south west,inner sep=0pt,text=white,text width=0.82\textwidth,align=left]
+      at ($(NBhere |- current page.north)+(0,-\NBbandh+5.5mm)$)
+      {{\terminalfont\scriptsize\color{NeonCyan}#1\par}\vspace{2mm}{\NBnohyph\displayfont\fontsize{21}{23}\selectfont\MakeUppercase{#3}\par}};
+    #2
+  \end{tikzpicture}}
+\newcommand{\NBnumeralnode}{%
+  \node[anchor=north east,inner sep=0pt,text=white,opacity=0.55]
+    at ($(current page.north east)+(-11mm,-11mm)$) {\displayfont\fontsize{50}{50}\selectfont\NBchapnum};
+  \draw[NeonCyan,line width=0.8pt] ($(current page.north east)+(-11mm,-26mm)$) -- ++(-22mm,0);}
+
+\titleformat{\chapter}[block]
+  {\normalfont}{}{0pt}
+  {\NBchapterband{\NBchapkicker\ // \MakeUppercase{\chaptername}~\thechapter}{\NBnumeralnode}}
+\titleformat{name=\chapter,numberless}[block]
+  {\normalfont}{}{0pt}
+  {\NBchapterband{\NBchapkicker}{}}
+\titlespacing*{\chapter}{0pt}{-2mm}{45mm}
+
+% Títulos con numeración manual ("1. La Margen"): se limpia el número para no duplicar el de LaTeX
+\RequirePackage{xparse}
+\ExplSyntaxOn
+\tl_new:N \l__nb_title_tl
+\cs_new_protected:Npn \__nb_clean:n #1
+  { \tl_set:Nn \l__nb_title_tl {#1} \regex_replace_once:nnN { \A(\d+|[A-Z])\.\s+ } { } \l__nb_title_tl }
+\cs_set_eq:NN \NBorigsection \section
+\cs_set_eq:NN \NBorigsubsection \subsection
+\RenewDocumentCommand \section { s o m }
+  { \IfBooleanTF {#1} { \NBorigsection * {#3} }
+    { \needspace{9\baselineskip} \IfNoValueTF {#2} { \__nb_clean:n {#3} \exp_args:NV \NBorigsection \l__nb_title_tl } { \NBorigsection [#2] {#3} } } }
+\RenewDocumentCommand \subsection { s o m }
+  { \IfBooleanTF {#1} { \NBorigsubsection * {#3} }
+    { \needspace{6\baselineskip} \IfNoValueTF {#2} { \__nb_clean:n {#3} \exp_args:NV \NBorigsubsection \l__nb_title_tl } { \NBorigsubsection [#2] {#3} } } }
+\ExplSyntaxOff
+
+\titleformat{\section}[block]
+  {\industrialfont\bfseries\fontsize{12.5}{15}\selectfont\color{CarbonDark}\raggedright}
+  {\NBsecnum{\thesection}\hspace{0.7em}}{0pt}{}
+  [{\vspace{-1pt}\color{OrekakRust}\titlerule[0.9pt]\vspace{-0.9pt}\color{CarbonDark!18}\titlerule[0.35pt]}]
+\titlespacing*{\section}{0pt}{2.6ex plus .5ex minus .2ex}{1.1ex plus .2ex}
+\titleformat{\subsection}[block]
+  {\industrialfont\bfseries\fontsize{10.5}{13}\selectfont\color{NBAccent}\raggedright}
+  {\thesubsection\hspace{0.6em}}{0pt}{}
+\titlespacing*{\subsection}{0pt}{2ex plus .4ex minus .2ex}{.6ex plus .1ex}
+\titleformat{\subsubsection}[block]
+  {\labelfont\bfseries\fontsize{9.5}{12}\selectfont\color{GoldDark}\addfontfeatures{LetterSpace=3}\raggedright}
+  {\thesubsubsection\hspace{0.6em}}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{1.5ex plus .3ex minus .2ex}{.4ex}
+
+% Portada de parte: página oscura completa con arte virado, numeral y título
+\makeatletter
+\def\@part[#1]#2{%
+  \ifnum \c@secnumdepth >-2\relax
+    \refstepcounter{part}%
+    \addcontentsline{toc}{part}{\protect\numberline{\thepart}#1}%
+  \else
+    \addcontentsline{toc}{part}{#1}%
+  \fi
+  \thispagestyle{empty}%
+  {\parindent\z@ \raggedright \interlinepenalty\@M \normalfont
+   \begin{tikzpicture}[remember picture,overlay]
+     \fill[NightBlue] (current page.south west) rectangle (current page.north east);
+     \begin{scope}
+       \clip (current page.south west) rectangle (current page.north east);
+       \edef\NBtmpart{\NBpartart}\ifx\NBtmpart\empty\else
+       \node[inner sep=0pt] at (current page.center) {\includegraphics[height=1.0\paperheight]{\NBpartart}};
+       \fi
+       \fill[NBAccent,opacity=0.25] (current page.south west) rectangle (current page.north east);
+       \fill[NightBlue,opacity=0.55] (current page.south west) rectangle (current page.north east);
+       \fill[NightBlue,path fading=south] (current page.south west) rectangle (current page.north east);
+       \foreach \i in {1,...,80}{\fill[black,opacity=0.10] ($(current page.south west)+(0,2.6mm*\i)$) rectangle ++(\paperwidth,0.4mm);}
+     \end{scope}
+     \fill[NeonCyan] ($(current page.west)+(0,-6mm)$) rectangle ($(current page.west)+(\paperwidth,-7.4mm)$);
+     \fill[NeonMagenta] ($(current page.west)+(0,-6mm)$) rectangle ($(current page.west)+(30mm,-7.4mm)$);
+     \node[anchor=south west,text=white,opacity=0.55,inner sep=0pt]
+       at ($(current page.west)+(14mm,8mm)$) {\displayfont\fontsize{120}{120}\selectfont\Roman{part}};
+     \node[anchor=south west,text=NeonCyan,inner sep=0pt,font=\terminalfont\small]
+       at ($(current page.west)+(17mm,52mm)$) {\NBchapkicker\ // \MakeUppercase{\partname}~\Roman{part}};
+     \node[anchor=north west,text=white,inner sep=0pt,text width=\dimexpr\paperwidth-34mm\relax,align=left]
+       at ($(current page.west)+(17mm,-17mm)$) {{\NBnohyph\displayfont\fontsize{26}{29}\selectfont\MakeUppercase{#2}\par}};
+   \end{tikzpicture}}%
+  \@endpart}
+\def\@spart#1{{\thispagestyle{empty}\null\vfil{\displayfont\Huge #1}\vfil}\@endpart}
+\makeatother
+
+% --- Índice ------------------------------------------------------------------------
+\renewcommand{\cftpartfont}{\industrialfont\bfseries\small\color{OrekakRust}}
+\renewcommand{\cftpartpagefont}{\industrialfont\bfseries\small\color{OrekakRust}}
+\renewcommand{\cftpartleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftbeforepartskip}{1.6em}
+\setlength{\cftpartnumwidth}{1.8em}
+\renewcommand{\cftchapfont}{\industrialfont\bfseries\small}
+\renewcommand{\cftchappagefont}{\industrialfont\bfseries\small\color{NBAccent}}
+\renewcommand{\cftbeforechapskip}{0.55em}
+\setlength{\cftchapnumwidth}{1.9em}
+\renewcommand{\cftsecfont}{\small\sffamily}
+\renewcommand{\cftsecpagefont}{\small\sffamily}
+\renewcommand{\cftbeforesecskip}{0.1em}
+\setlength{\cftsecindent}{1.9em}
+\setlength{\cftsecnumwidth}{2.3em}
+\renewcommand{\cftdotsep}{2.2}
+
+% --- Cabeceras y pies -----------------------------------------------------------------
+\newcommand{\NBpagebox}{{\setlength{\fboxsep}{0pt}\colorbox{CarbonDark}{%
+  \makebox[8mm][c]{\rule{0pt}{4.8mm}\textcolor{white}{\industrialfont\bfseries\small\thepage}}}}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\fancyhead[LE]{\industrialfont\bfseries\scriptsize\color{NBAccent}\NBhdrleft}
+\fancyhead[RO]{\terminalfont\scriptsize\color{OrekakRust}\MakeUppercase{\leftmark}}
+\fancyfoot[LE]{\NBpagebox\hspace{2.5mm}\labelfont\scriptsize\color{InkSoft}\NBfootleft}
+\fancyfoot[RO]{\labelfont\scriptsize\color{InkSoft}\NBfootleft\hspace{2.5mm}\NBpagebox}
+\renewcommand{\headrulewidth}{0.7pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NBAccent}\leaders\hrule height\headrulewidth\hfill}%
+  \nointerlineskip\vskip-\headrulewidth\hbox to\headwidth{\color{NeonMagenta}\rule{14mm}{\headrulewidth}\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[LE]{\NBpagebox\hspace{2.5mm}\labelfont\scriptsize\color{InkSoft}\NBfootleft}%
+  \fancyfoot[RO]{\labelfont\scriptsize\color{InkSoft}\NBfootleft\hspace{2.5mm}\NBpagebox}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+
+% --- Macros de texto (misma API que antes) ------------------------------------------------
+\newcommand{\etiqueta}[1]{\textcolor{AcidSirimiri}{\labelfont\bfseries[#1]}}
+\newcommand{\lead}[1]{\textsf{\bfseries\textcolor{NBAccent}{#1}}}
+\newcommand{\dire}[1]{\textsf{\bfseries\textcolor{OrekakRust}{#1}}}
+\newcommand{\cine}[1]{\textsf{\bfseries\textcolor{GoldDark}{\MakeUppercase{#1}}}}
+\newcommand{\codigo}[1]{\textcolor{NBAccent}{\terminalfont\small #1}}
+
+% --- Figuras ---
+\renewcommand{\topfraction}{.85}\renewcommand{\bottomfraction}{.7}\renewcommand{\textfraction}{.12}
+\renewcommand{\floatpagefraction}{.75}\setcounter{topnumber}{2}\setcounter{totalnumber}{4}
+\setlength{\textfloatsep}{12pt plus 2pt minus 4pt}\setlength{\intextsep}{10pt plus 2pt minus 3pt}
+\captionsetup{font={small,sf},labelfont={bf,color=NBAccent},labelsep=period,justification=raggedright,singlelinecheck=false,skip=4pt}
+\newcommand{\neofigure}[2]{%
+  \begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{#1}\par\nointerlineskip
+  {\color{NBAccent}\rule{0.28\linewidth}{1.6pt}}{\color{OrekakRust}\rule{0.04\linewidth}{1.6pt}}{\color{CarbonDark!15}\rule{0.68\linewidth}{1.6pt}}\par
+  \vspace{-1mm}
+  \caption{#2}
+  \end{figure}}
+
+% --- Citas ------------------------------------------------------------------------------------
+\newtcolorbox{NBpullquote}{enhanced,breakable,frame hidden,colback=NBAccentPale,
+  borderline west={2.4pt}{0pt}{NBAccent},sharp corners,
+  left=9pt,right=8pt,top=5pt,bottom=5pt,before skip=8pt,after skip=8pt,
+  fontupper=\itshape,before upper={\setlength{\parskip}{0.35em}}}
+\renewenvironment{quote}{\begin{NBpullquote}}{\end{NBpullquote}}
+
+% --- Tablas -------------------------------------------------------------------------------------
+% Cabecera tintada con el acento (la fila entre \toprule y \midrule); filas cebradas.
+\let\NBorigtextbf\textbf
+\newcommand{\NBheadbf}[1]{{\color{CarbonDark}\labelfont\bfseries\MakeUppercase{#1}}}
+\let\NBorigtoprule\toprule
+\let\NBorigmidrule\midrule
+\let\NBorigbottomrule\bottomrule
+\renewcommand{\toprule}{\noalign{\global\let\textbf\NBheadbf}\NBorigtoprule\rowcolor{NBAccent!16!white}}
+\renewcommand{\midrule}{\noalign{\global\let\textbf\NBorigtextbf}\arrayrulecolor{NBAccent}\NBorigmidrule\arrayrulecolor{black}}
+\renewcommand{\bottomrule}{\arrayrulecolor{CarbonDark}\NBorigbottomrule\arrayrulecolor{black}}
+\newif\ifNBtablestyle \NBtablestyletrue
+\AtBeginEnvironment{tabularx}{\ifNBtablestyle\sffamily\small\renewcommand{\arraystretch}{1.22}\rowcolors{3}{white}{BoxGray!70}\fi}
+\AtBeginEnvironment{tabular}{\ifNBtablestyle\sffamily\small\renewcommand{\arraystretch}{1.22}\fi}
+% Hojas de personaje (A4, una sola página): sin estilo de tablas de libro ni interlineado ampliado
+\newcommand{\NBsheetmode}{\NBtablestylefalse\linespread{1}\selectfont\pagestyle{empty}\renewcommand{\arraystretch}{0.88}}
+
+% --- Cajas ---------------------------------------------------------------------------------------
+% Estilo base: barra lateral de color, cabecera con rótulo y esquinas biseladas.
+\newcommand{\NBchamfer}[1]{\fill[white] (frame.north east) -- ++(-#1,0) -- ++(#1,-#1) -- cycle;}
+\newcommand{\NBchamferb}[1]{\fill[white] (frame.south east) -- ++(-#1,0) -- ++(#1,#1) -- cycle;}
+\tcbset{
+  neo/.style={
+    enhanced, breakable, sharp corners,
+    boxrule=0pt, frame hidden,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    toptitle=2.6pt, bottomtitle=2.6pt,
+    before skip=9pt, after skip=9pt,
+    before={\par\needspace{5\baselineskip}},
+    coltitle=white, fonttitle=\industrialfont\bfseries\small,
+    before title={\textcolor{CupulaGold}{//}\hspace{0.45em}},
+    before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{0.4em plus 0.1em}\raggedright\sffamily\small\linespread{1.08}\selectfont},
+    colupper=CarbonDark,
+    overlay unbroken and first={\NBchamfer{3.2mm}},
+    overlay unbroken and last={\NBchamferb{3.2mm}},
+    overlay first={\NBchamfer{3.2mm}},
+    overlay last={\NBchamferb{3.2mm}},
+    overlay unbroken={\NBchamfer{3.2mm}\NBchamferb{3.2mm}},
+  },
+}
+\newcommand{\NBtag}[1]{\hfill{\terminalfont\scriptsize\color{white}\raisebox{0.1ex}{#1}}}
+
+\newtcolorbox{CajaRegla}[1]{neo,
+  colback=BoxBlue, colbacktitle=NBAccent, borderline west={3pt}{0pt}{NBAccent},
+  title={\MakeUppercase{#1}}, after title={\NBtag{REGLA}}}
+
+\newtcolorbox{CajaAmbientacion}[1]{neo,
+  colback=BoxRust, colbacktitle=OrekakRust, borderline west={3pt}{0pt}{OrekakRust},
+  title={\MakeUppercase{#1}}, after title={\NBtag{AMBIENTACIÓN}}}
+
+\newtcolorbox{CajaEjemplo}[1]{neo,
+  colback=BoxGreen, colbacktitle=AcidSirimiri, borderline west={3pt}{0pt}{AcidSirimiri},
+  title={\MakeUppercase{#1}}, after title={\NBtag{EJEMPLO}}}
+
+% Bloque de estadísticas de arquetipo: cabecera oscura con título dorado
+\newtcolorbox{FichaArquetipo}[1]{neo, before={\par\needspace{0.18\textheight}},
+  colback=BoxGold, colbacktitle=CarbonDark, coltitle=CupulaGold,
+  borderline west={3pt}{0pt}{CupulaGold},
+  borderline south={1.4pt}{0pt}{CupulaGold},
+  title={\MakeUppercase{#1}}, after title={\NBtag{\textcolor{CupulaGold}{ARQUETIPO}}}}
+
+% Bloque de amenaza / enemigo
+\newtcolorbox{FichaEnemigo}[1]{neo, before={\par\needspace{0.2\textheight}},
+  colback=BoxGray, colbacktitle=CarbonDark, borderline west={3pt}{0pt}{OrekakRust},
+  borderline south={1.4pt}{0pt}{CarbonDark},
+  title={\MakeUppercase{#1}}, after title={\NBtag{\textcolor{OrekakRust!70!white}{AMENAZA}}}}
+
+% Solo para el Director: cabecera con franja de peligro
+\newtcolorbox{CajaSecreto}{neo,
+  colback=BoxRust, colbacktitle=OrekakRust, borderline west={3pt}{0pt}{CarbonDark},
+  borderline south={1.4pt}{0pt}{OrekakRust},
+  title={\MakeUppercase{Solo para ojos del Director}},
+  after title={\hfill\NBtag{CONFIDENCIAL}},
+  overlay first={\NBchamfer{3.2mm}\path[pattern=north east lines,pattern color=white!30]
+     ([xshift=-23mm,yshift=-0.2mm]frame.north east) rectangle ([xshift=-4.4mm]$(frame.north east)+(0,-6.2mm)$);},
+  overlay unbroken and first={\NBchamfer{3.2mm}\path[pattern=north east lines,pattern color=white!30]
+     ([xshift=-23mm,yshift=-0.2mm]frame.north east) rectangle ([xshift=-4.4mm]$(frame.north east)+(0,-6.2mm)$);},
+  overlay unbroken={\NBchamfer{3.2mm}\NBchamferb{3.2mm}\path[pattern=north east lines,pattern color=white!30]
+     ([xshift=-23mm,yshift=-0.2mm]frame.north east) rectangle ([xshift=-4.4mm]$(frame.north east)+(0,-6.2mm)$);}}
+
+% Texto en voz alta / cinemática: terminal CRT
+\newtcolorbox{CajaCinematica}[1]{neo,
+  colback=CarbonDark, colbacktitle=NBAccent, colupper=SteelLight,
+  borderline west={3pt}{0pt}{CrtGreen},
+  title={\MakeUppercase{#1}}, after title={\NBtag{CINEMÁTICA}},
+  before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{0.4em plus 0.1em}\raggedright\rmfamily\small\linespread{1.1}\selectfont}}
+
+% Cajas genéricas por si los capítulos las necesitan
+\newtcolorbox{NBsidebar}[1]{neo,
+  colback=SteelLight, colbacktitle=InkSoft, borderline west={3pt}{0pt}{InkSoft},
+  title={\MakeUppercase{#1}}, after title={\NBtag{NOTA}}}
+
+% --- Dos columnas (glosarios, listas cortas) -----------------------------------------------------
+\newenvironment{NBdoscol}
+  {\setlength{\columnsep}{7mm}\setlength{\columnseprule}{0.4pt}\renewcommand{\columnseprulecolor}{\color{CarbonDark!25}}%
+   \begin{multicols}{2}\raggedright\small\linespread{1.04}\selectfont\setlength{\parskip}{0.3em}}
+  {\end{multicols}}
+
+% --- Hojas de personaje: bloques comunes (solo maquetación; huecos para rellenar) -------------------
+\definecolor{NBLine}{HTML}{B9C1C4}
+\newcommand{\NBstrip}[1]{\vspace{0.8mm}\noindent
+  \colorbox{CarbonDark}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textcolor{white}{\industrialfont\bfseries\small\MakeUppercase{#1}}}}\par\vspace{0.8mm}}
+\newcommand{\NBslot}[1]{\textcolor{InkSoft}{\industrialfont\bfseries\scriptsize\MakeUppercase{#1}}}
+\newcommand{\NBblank}{\par\vspace{2.6mm}\textcolor{NBLine}{\rule{\linewidth}{.4pt}}}
+\newcommand{\NBcheckbox}{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\raisebox{-0.4mm}{\textcolor{CarbonDark!70}{\framebox[3mm]{\rule{0pt}{3mm}}}}}}
+% \NBsheetvitals{color}: Heridas, Armadura y Vínculo
+\newcommand{\NBsheetvitals}[1]{%
+  \NBstrip{04 // Heridas, armadura y vínculo}
+  \noindent
+  \begin{minipage}[t]{0.335\linewidth}
+    \begin{tcolorbox}[enhanced,colback=white,colframe=OrekakRust,boxrule=.6pt,arc=0.8mm,left=4pt,right=4pt,top=2.5pt,bottom=2.5pt,height=22mm]
+      \NBslot{Heridas}\par\vspace{1.5mm}
+      {\scriptsize\color{InkSoft}\textbf{Leve}\hspace{2mm}\NBcheckbox\ \NBcheckbox\ \NBcheckbox\par\vspace{0.8mm}
+      \textbf{Grave}\hspace{0.8mm}\NBcheckbox\ \NBcheckbox\par\vspace{0.8mm}
+      \textbf{Crítica}\hspace{-0.2mm}\NBcheckbox}
+    \end{tcolorbox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.30\linewidth}
+    \begin{tcolorbox}[enhanced,colback=white,colframe=CarbonDark,boxrule=.6pt,arc=0.8mm,left=4pt,right=4pt,top=2.5pt,bottom=2.5pt,height=22mm]
+      \NBslot{Armadura}\par\vspace{1mm}
+      \begin{center}{\setlength{\fboxsep}{0pt}\textcolor{NBLine}{\framebox[9mm]{\rule{0pt}{5mm}}}}\end{center}\vspace{-1mm}
+      {\scriptsize\color{InkSoft}Tipo / etiquetas:}
+    \end{tcolorbox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.335\linewidth}
+    \begin{tcolorbox}[enhanced,colback=white,colframe=#1,boxrule=.6pt,arc=0.8mm,left=4pt,right=4pt,top=2.5pt,bottom=2.5pt,height=22mm]
+      \NBslot{Vínculo}\par\vspace{0.5mm}
+      {\scriptsize\color{InkSoft}Con quién:}\NBblank\par\vspace{1mm}
+      {\scriptsize\color{InkSoft}Qué os une:}\NBblank
+    \end{tcolorbox}
+  \end{minipage}\par\vspace{1mm}}
+% \NBsheetmoves{color}: dos huecos para movimientos de arquetipo
+\newcommand{\NBsheetmoves}[1]{%
+  \NBstrip{05 // Movimientos de arquetipo}
+  \noindent
+  \foreach \n in {1,2}{%
+  \begin{minipage}[t]{0.485\linewidth}
+    \begin{tcolorbox}[enhanced,colback=RustPale,colframe=OrekakRust,boxrule=.6pt,arc=0.8mm,left=4pt,right=4pt,top=2.5pt,bottom=2.5pt,height=19mm]
+      \NBslot{Movimiento \n}\NBblank\par\vspace{0mm}
+      {\scriptsize\color{InkSoft}Condición y resultados (10+ / 7--9 / Fallo):}\NBblank
+    \end{tcolorbox}
+  \end{minipage}\ifnum\n=1\hfill\fi}\par\vspace{1mm}}
+
+% --- Portada ------------------------------------------------------------------------------------
+% \NBcover{imagen}{rótulo superior}{TÍTULO}{subtítulo}{línea descriptiva}{pie}
+\newcommand{\NBcover}[6]{%
+  \begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[NightBlue] (current page.south west) rectangle (current page.north east);
+    \begin{scope}
+      \clip (current page.south west) rectangle (current page.north east);
+      \node[inner sep=0pt] at ($(current page.center)+(0,-4mm)$) {\includegraphics[height=1.0\paperheight]{#1}};
+      \fill[NBAccent,opacity=0.06] (current page.south west) rectangle (current page.north east);
+          \end{scope}
+    % bloques sólidos y degradados para legibilidad
+    \fill[NightBlue] (current page.north west) rectangle ($(current page.north east)+(0,-34mm)$);
+    \fill[NightBlue,path fading=south] ($(current page.north west)+(0,-34mm)$) rectangle ($(current page.north east)+(0,-92mm)$);
+    \fill[NightBlue,path fading=north] ($(current page.south west)+(0,34mm)$) rectangle ($(current page.south east)+(0,70mm)$);
+    \fill[NightBlue] (current page.south west) rectangle ($(current page.south east)+(0,34mm)$);
+    % líneas de barrido CRT sobre toda la página
+    \begin{scope}
+      \clip (current page.south west) rectangle (current page.north east);
+      \foreach \i in {0,...,110}{\fill[black,opacity=0.10] ($(current page.south west)+(0,1.95mm*\i)$) rectangle ++(\paperwidth,0.45mm);}
+    \end{scope}
+    % marco técnico y marcas
+    \draw[NeonCyan,line width=0.8pt] ($(current page.north west)+(8mm,-8mm)$) -- ++(16mm,0);
+    \draw[NeonCyan,line width=0.8pt] ($(current page.north west)+(8mm,-8mm)$) -- ++(0,-16mm);
+    \draw[NeonMagenta,line width=0.8pt] ($(current page.south east)+(-8mm,8mm)$) -- ++(-16mm,0);
+    \draw[NeonMagenta,line width=0.8pt] ($(current page.south east)+(-8mm,8mm)$) -- ++(0,16mm);
+    \node[anchor=north east,inner sep=0pt,text=NeonCyan,font=\terminalfont\tiny]
+      at ($(current page.north east)+(-10mm,-10mm)$) {ZINA//SYS · 2084—2102};
+    \node[anchor=north west,inner sep=0pt,text=NeonCyan,font=\terminalfont\scriptsize,text width=\dimexpr\paperwidth-40mm\relax]
+      at ($(current page.north west)+(18mm,-15mm)$) {#2};
+    % título con aberración cromática
+    \node[anchor=north west,inner sep=0pt,text=NeonMagenta,text width=\dimexpr\paperwidth-24mm\relax,opacity=0.75]
+      at ($(current page.north west)+(18.3mm,-26.15mm)$) {{\NBnohyph\displayfont\fontsize{42}{43}\selectfont #3\par}};
+    \node[anchor=north west,inner sep=0pt,text=NeonCyan,text width=\dimexpr\paperwidth-24mm\relax,opacity=0.75]
+      at ($(current page.north west)+(17.7mm,-25.9mm)$) {{\NBnohyph\displayfont\fontsize{42}{43}\selectfont #3\par}};
+    \node[anchor=north west,inner sep=0pt,text=CupulaGold,text width=\dimexpr\paperwidth-24mm\relax]
+      at ($(current page.north west)+(18mm,-26mm)$) {{\NBnohyph\displayfont\fontsize{42}{43}\selectfont #3\par}};
+    \fill[NeonCyan] ($(current page.north west)+(18mm,-53mm)$) rectangle ++(46mm,-1.4mm);
+    \fill[NeonMagenta] ($(current page.north west)+(64mm,-53mm)$) rectangle ++(10mm,-1.4mm);
+    \node[anchor=north west,inner sep=0pt,text=white,text width=\dimexpr\paperwidth-36mm\relax]
+      at ($(current page.north west)+(18mm,-59mm)$) {{\industrialfont\bfseries\fontsize{19}{22}\selectfont\color{white}#4}\par\vspace{1.5mm}{\labelfont\bfseries\small\color{NeonCyan}\MakeUppercase{#5}}};
+    \node[anchor=south west,inner sep=0pt,text=white,text width=\dimexpr\paperwidth-36mm\relax]
+      at ($(current page.south west)+(18mm,17mm)$) {#6};
+  \end{tikzpicture}
+  \null
+  \end{titlepage}
+  \color{CarbonDark}}
+\endinput
