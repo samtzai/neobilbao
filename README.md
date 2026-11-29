@@ -3,9 +3,9 @@ License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 
 ### *El Juramento del Linaje*
 
 > **Manual de campaña y guía del Director de Juego para ambientación ciberpunk obrera**  
-> **Sistema ZINA** (motor narrativo emocional basado en *PbtA* / *The Veil*)  
+> **Sistema ZINA** — requiere el manual [NeoBilbao: Manual de Reglas y Ambientación](https://github.com/samtzai/neobilbao-ruleset), fuente única de reglas y arquetipos  
 > **Autor:** Samtzai | **Ambientación:** Exoplaneta Ur-Bare (2102)  
-> 🛡️ **Aviso sin spoilers:** Este documento introduce la ambientación, las reglas básicas y los arquetipos para los jugadores sin desvelar los giros de guion ni los secretos reservados al Director de Juego.
+> 🛡️ **Aviso sin spoilers:** Este README no desvela los secretos de la campaña. El PDF es el libro del Director de Juego: los jugadores no deberían leer los capítulos 2, 5 y 10.
 
 ---
 
@@ -47,42 +47,20 @@ Lo que comenzó como una colonia comunitaria basada en la solidaridad del **Auzo
 
 ---
 
-## 🎲 Motor de Reglas: ZINA
+## 🎲 Reglas: ZINA con ajustes de 2102
 
-El **Sistema ZINA** es un motor narrativo ligero adaptado de los principios *Powered by the Apocalypse* (PbtA) y *The Veil*:
+Las reglas completas están en el [manual de reglas](https://github.com/samtzai/neobilbao-ruleset): 2d6 + emoción (dila en voz alta e interprétala), seis movimientos básicos, Heridas, Zama, Desahogo, Auzolan, Vínculo y Lazo. Esta campaña añade:
 
-### 1. Estadísticas Emocionales
-En NeoBilbao no existen atributos físicos convencionales como Fuerza o Destreza. Lo que define la reacción de un personaje ante el horror y la opresión es su estado anímico actual. Los personajes reparten el conjunto **(+2, +1, +1, 0, -1)** entre:
-* **Enfadado:** Rebeldía, fuerza bruta, confrontación física y choque directo (*Atacar / Forcejear*).
-* **Asustado:** Instinto de supervivencia, huida y esquiva (*Infiltrarse / Ocultarse*).
-* **Culpable:** El peso del secreto, la resistencia mental y el pirateo de sistemas (*Investigar / Analizar*).
-* **Afligido:** Empatía, conexión humana, consuelo y persuasión (*Manipular / Convencer*).
-* **Pacífico:** Calma calculada, análisis sereno, sigilo técnico y sangre fría.
-
-> ⚠️ **La Ausencia de Dicha:** En la hoja de personaje, la emoción **Alegre** no se encuentra disponible ni recibe modificadores. En las duras condiciones de NeoBilbao no hay espacio para la alegría: solo la rabia, el miedo, la culpa, el pesar y la calma permiten resistir y actuar bajo presión.
-
-### 2. Resolución de Acciones (2d6 + Emoción)
-* **10+ (Éxito Total):** Consigues tu objetivo limpiamente sin complicaciones.
-* **7–9 (Éxito con Coste):** Logras tu objetivo, pero el Director introduce una complicación, gasta etiquetas de equipo o impone desgaste/estrés.
-* **6 o menos (Fallo):** Las cosas salen rematadamente mal; el Director ejecuta un movimiento duro.
-
-### 3. Zama (Estrés y Colapso)
-Los personajes registran la carga psicológica acumulada en una escala de **0 a 6 de Zama**. Al alcanzar 6 puntos, el personaje sufre un **Colapso** (desmayo, pánico ciego o acatamiento involuntario de las órdenes del sistema). Se descomprime compartiendo momentos de descanso humano en refugios clandestinos.
-
-### 4. Reserva de Auzolan
-Un banco grupal de puntos de solidaridad obrera que los jugadores pueden gastar para prestarse apoyo mutuo (+1 a una tirada arriesgada) o declarar recursos y contactos ocultos en la ficción.
+* **La Alegre sintética:** se reparte **(+2, +1, +1, 0, -1)** entre Enfadado, Asustado, Culpable, Afligido y Pacífico. Mientras el Velo funciona, todos tienen Alegre +1 prestada, que cuesta Zama; desaparece cuando el Velo se rompe en la Sesión 1.
+* **El Lazo es tu hijo o hija:** su nombre, su edad y el recuerdo de por qué firmaste el Etxearen Zina. Contarlo en voz alta da ventaja; traicionarlo cuesta 2 de Zama.
+* **La Cicatriz del Velo** es tu Grieta: la marca que aflora cuando la presión sube.
+* **Mensajes Fantasma:** el software oficial, Sugaar, habla con la voz de tus hijos. Obedeces o resistes y pagas Zama.
 
 ---
 
-## 👥 Arquetipos de Personajes
+## 👥 Personajes
 
-Los jugadores escogen entre cinco arquetipos obreros y marginales, cada uno con su Movimiento Único y su trasfondo dentro del conflicto:
-
-1. **El Fundidor / Siderúrgico:** Especialista en fuerza bruta, resistencia térmica y combate con herramientas pesadas.
-2. **El Técnico de Mantenimiento:** Conocedor de los túneles ciegos, conductos de ventilación y cableado antiguo de los Zócalos.
-3. **El Delegado / Enlace:** Líder sindical clandestino, pilar moral y voz del Auzolan entre los obreros.
-4. **El Técnico Rebotado:** Antiguo técnico o burócrata (*Bitartekoa*) de la corporación que desertó a los niveles inferiores tras presenciar graves irregularidades en los registros oficiales.
-5. **La Médica del Círculo:** Antigua operativa médica de la División Sorgin, experta en tratar heridas de plasma, desgaste físico y traumas derivados del implante.
+Se usan los cinco arquetipos de 2102 del manual: **la Fundidora, el Técnico de Mantenimiento, la Delegada Sindical, el Rebotado y la Médica** (los nombres no fijan el género). El libro incluye **cinco personajes pregenerados** listos para jugar (Josune, Andoni, Edurne, Gaizka y Nekane), con emociones, movimientos, hijo o hija, objeto, Cicatriz, Vínculo, secreto y pautas de interpretación.
 
 ---
 
@@ -99,7 +77,7 @@ La campaña se desarrolla a lo largo de cinco sesiones correlativas con una inte
 4. **Sesión 4: El Mar de Conciencias**  
    Infiltración en las instalaciones subterráneas de máxima seguridad custodiadas por la División Sorgin. Un descenso al corazón tecnológico de la colonia donde aguardan las respuestas sobre el funcionamiento del sistema corporativo y el paradero de sus familias.
 5. **Sesión 5: El Pacto del Linaje**  
-   El ascenso final a la Cúpula Dorada. En el choque definitivo entre el abismo obrero y la oligarquía del Directorio, los personajes se enfrentarán a una encrucijada moral irreversible que definirá el futuro de toda la colonia de NeoBilbao.
+   El ascenso final a la Cúpula Dorada. En el choque definitivo entre el abismo obrero y la oligarquía del Directorio, los personajes se enfrentarán a una encrucijada moral irreversible. El final no está escrito: lo decide la mesa.
 
 > 🔒 *Aviso: Los secretos de la trama, las revelaciones de cada acto y las opciones del clímax se encuentran detallados exclusivamente en el manual para el Director de Juego.*
 
@@ -148,11 +126,11 @@ neobilbao/
 │   ├── 02_secreto_director.tex                       # Revelaciones para el Director de Juego [Solo DJ]
 │   ├── 03_historia.tex                               # Cronología y trasfondo de Ur-Bare
 │   ├── 04_castas_facciones.tex                       # Castas sociales y corporaciones
-│   ├── 05_conflicto_ias.tex                          # Presencia de Mari y Sugaar en la red
+│   ├── 05_conflicto_ias.tex                          # ADUR-OS, Sugaar, Mari e Itziar Kessler [Solo DJ]
 │   ├── 06_seguridad.tex                              # Fuerzas de seguridad: Basajaun, Lamiak y Tártalos
-│   ├── 07_motor_zina.tex                             # Reglas del sistema emocional ZINA
-│   ├── 08_arquetipos.tex                             # Creación de personajes y arquetipos
-│   ├── 09_guia_director.tex                          # Consejos de dirección y movimientos del MC
+│   ├── 07_motor_zina.tex                             # Ajustes de campaña sobre el manual ZINA
+│   ├── 08_arquetipos.tex                             # Creación en 2102 y 5 pregenerados
+│   ├── 09_guia_director.tex                          # Movimientos del Director y ejemplo de juego
 │   └── 10_campana_5_actos.tex                        # Desarrollo paso a paso de los 5 actos [Solo DJ]
 │
 └── images/                                           # Ilustraciones y recursos multimedia
