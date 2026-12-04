@@ -48,3 +48,8 @@ out/
 # Keep source assets tracked, but ignore generated PDFs if desired
 # main.pdf
 .latexmkrc
+
+# Atrezzo (el PDF final sí se versiona)
+atrezzo/atrezzo.html
+atrezzo_prueba.pdf
+__pycache__/

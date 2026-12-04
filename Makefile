@@ -18,8 +18,11 @@ install:
 	sudo apt-get update
 	sudo apt-get install -y $(APT_PACKAGES)
 
+atrezzo:
+	cd atrezzo && python3 prepare_assets.py && python3 build_atrezzo.py
+
 clean:
 	rm -f main.aux main.log main.out main.toc main.xdv main.fls main.fdb_latexmk main.synctex.gz
 	rm -f ficha_personaje.aux ficha_personaje.log ficha_personaje.out ficha_personaje.xdv ficha_personaje.fls ficha_personaje.fdb_latexmk ficha_personaje.synctex.gz
 
-.PHONY: all art install clean
+.PHONY: all art atrezzo install clean

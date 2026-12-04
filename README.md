@@ -100,6 +100,16 @@ make
 El `Makefile` compila en dos pasadas consecutivas para generar:
 * `main.pdf` — Manual de campaña y guía del Director (62 páginas, tamaño A5).
 * `ficha_personaje.pdf` — Ficha de personaje ZINA para los jugadores (1 página, tamaño A4).
+* `atrezzo.pdf` — Paquete de atrezzo imprimible (16 páginas A4, 2 apaisadas).
+
+### Atrezzo imprimible
+`atrezzo.pdf` reúne 15 páginas de objetos para imprimir y recortar: el Etxearen Zina, el cartel de Itziar, tarjetas de secreto y llavero del Zulo, tarjetas del Velo (entero y roto), credenciales, tickets y parte de incidencia, mapa del cañón de Ur-Bare, pantallas del terminal y de Mari, pistas (PDA, walkie, cinta de Ane), manifiesto Sorgin, plano de la cámara primaria, relojes y Alegre sintética, fichas de Auzolan, y Mensajes Fantasma con las frases de Mari. La primera página indica al Director cuándo se entrega cada pieza, sin spoilers dentro de las líneas de corte.
+
+```bash
+make atrezzo   # HTML + CSS -> PDF con Google Chrome sin cabeza (Python 3, Pillow y NumPy)
+```
+
+El código está en `atrezzo/paginas/*.py` (una página por archivo), `atrezzo/atrezzo.css` y `atrezzo/build_atrezzo.py`; `atrezzo/prepare_assets.py` prepara retratos, escenas y texturas. Las fuentes tipográficas extra van en `atrezzo/fonts/`.
 
 ### Limpiar archivos temporales:
 ```bash
@@ -114,6 +124,7 @@ make clean
 neobilbao/
 ├── main.pdf                                          # Manual completo compilado (A5)
 ├── ficha_personaje.pdf                               # Ficha de personaje para impresión (A4)
+├── atrezzo.pdf                                       # Paquete de atrezzo imprimible (16 págs, A4)
 ├── main.tex                                          # Archivo maestro LaTeX del libro
 ├── ficha_personaje.tex                               # Código fuente LaTeX de la ficha
 ├── neobilbao.sty                                     # Hoja de estilos, paleta de colores y macros
@@ -132,6 +143,11 @@ neobilbao/
 │   ├── 08_arquetipos.tex                             # Creación en 2102 y 5 pregenerados
 │   ├── 09_guia_director.tex                          # Movimientos del Director y ejemplo de juego
 │   └── 10_campana_5_actos.tex                        # Desarrollo paso a paso de los 5 actos [Solo DJ]
+│
+├── atrezzo/                                          # Generador del paquete de atrezzo
+│   ├── paginas/                                      # Una página por archivo Python
+│   ├── build_atrezzo.py                              # Ensambla el HTML y lanza Chrome
+│   └── prepare_assets.py                             # Recorta retratos, escenas y texturas
 │
 └── images/                                           # Ilustraciones y recursos multimedia
     ├── cover_preview.png                             # Vista previa de la portada para GitHub
