@@ -11,12 +11,22 @@ License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 
 
 ## ⚡ Acceso Rápido y Recursos de la Campaña
 
-Haz clic en las previsualizaciones para abrir los documentos y el vídeo interactivo en GitHub:
+Haz clic en las previsualizaciones para descargar los PDF o reproducir el vídeo:
 
 | 📖 Manual de Campaña (PDF) | 🎬 Prólogo Cinemático (Vídeo) | 📋 Ficha de Personaje (PDF) |
 | :---: | :---: | :---: |
-| [![Manual de Campaña - NeoBilbao](images/cover_preview.png)](main.pdf) | [![Prólogo Audiovisual: El Despertar](images/trailer_preview.gif)](images/trailer.mp4) | [![Ficha de Personaje ZINA](images/ficha_preview.png)](ficha_personaje.pdf) |
-| [📖 **Abrir Manual Completo (74 págs, A5)**](main.pdf) | [🎬 **Reproducir Vídeo con Audio (.mp4)**](images/trailer.mp4) | [📋 **Abrir Ficha de Personaje (A4)**](ficha_personaje.pdf) |
+| [![Manual de Campaña - NeoBilbao](images/cover_preview.png)](https://github.com/samtzai/neobilbao/raw/main/main.pdf) | [![Prólogo Audiovisual: El Despertar](images/trailer_preview.gif)](images/trailer.mp4) | [![Ficha de Personaje ZINA](images/ficha_preview.png)](https://github.com/samtzai/neobilbao/raw/main/ficha_personaje.pdf) |
+| [📖 **Descargar manual (68 págs, A5)**](https://github.com/samtzai/neobilbao/raw/main/main.pdf) | [🎬 **Reproducir Vídeo con Audio (.mp4)**](images/trailer.mp4) | [📋 **Descargar ficha (A4)**](https://github.com/samtzai/neobilbao/raw/main/ficha_personaje.pdf) |
+
+## Descargas
+
+Enlaces de **descarga directa** de los PDF compilados (rama `main`):
+
+| Documento | Contenido | Descarga |
+| :--- | :--- | :--- |
+| Manual de campaña | Libro del Director, A5 | [**main.pdf**](https://github.com/samtzai/neobilbao/raw/main/main.pdf) (68 pp., 36,9 MiB) |
+| Ficha de personaje | Hoja ZINA 2102, A4 | [**ficha_personaje.pdf**](https://github.com/samtzai/neobilbao/raw/main/ficha_personaje.pdf) (1 p.) |
+| Atrezzo imprimible | Piezas recortables, A4 (2 apaisadas) | [**atrezzo.pdf**](https://github.com/samtzai/neobilbao/raw/main/atrezzo.pdf) (16 pp., 13,2 MiB) |
 
 ---
 
@@ -98,12 +108,12 @@ sudo apt-get install -y texlive-xetex texlive-latex-extra texlive-fonts-recommen
 make
 ```
 El `Makefile` compila en dos pasadas consecutivas para generar:
-* `main.pdf` — Manual de campaña y guía del Director (62 páginas, tamaño A5).
-* `ficha_personaje.pdf` — Ficha de personaje ZINA para los jugadores (1 página, tamaño A4).
-* `atrezzo.pdf` — Paquete de atrezzo imprimible (16 páginas A4, 2 apaisadas).
+* [`main.pdf`](https://github.com/samtzai/neobilbao/raw/main/main.pdf) — Manual de campaña y guía del Director (68 páginas, tamaño A5, 36,9 MiB).
+* [`ficha_personaje.pdf`](https://github.com/samtzai/neobilbao/raw/main/ficha_personaje.pdf) — Ficha de personaje ZINA para los jugadores (1 página, tamaño A4).
+* [`atrezzo.pdf`](https://github.com/samtzai/neobilbao/raw/main/atrezzo.pdf) — Paquete de atrezzo imprimible (16 páginas A4, 2 apaisadas, 13,2 MiB).
 
 ### Atrezzo imprimible
-`atrezzo.pdf` reúne 15 páginas de objetos para imprimir y recortar: el Etxearen Zina, el cartel de Itziar, tarjetas de secreto y llavero del Zulo, tarjetas del Velo (entero y roto), credenciales, tickets y parte de incidencia, mapa del cañón de Ur-Bare, pantallas del terminal y de Mari, pistas (PDA, walkie, cinta de Ane), manifiesto Sorgin, plano de la cámara primaria, relojes y Alegre sintética, fichas de Auzolan, y Mensajes Fantasma con las frases de Mari. La primera página indica al Director cuándo se entrega cada pieza, sin spoilers dentro de las líneas de corte.
+[`atrezzo.pdf`](https://github.com/samtzai/neobilbao/raw/main/atrezzo.pdf) reúne 15 páginas de objetos para imprimir y recortar: el Etxearen Zina, el cartel de Itziar, tarjetas de secreto y llavero del Zulo, tarjetas del Velo (entero y roto), credenciales, tickets y parte de incidencia, mapa del cañón de Ur-Bare, pantallas del terminal y de Mari, pistas (PDA, walkie, cinta de Ane), manifiesto Sorgin, plano de la cámara primaria, relojes y Alegre sintética, fichas de Auzolan, y Mensajes Fantasma con las frases de Mari. La primera página indica al Director cuándo se entrega cada pieza, sin spoilers dentro de las líneas de corte.
 
 ```bash
 make atrezzo   # HTML + CSS -> PDF con Google Chrome sin cabeza (Python 3, Pillow y NumPy)
